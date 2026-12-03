@@ -1,0 +1,8 @@
+# Produksi: satu container Node.js (React + /api/solat)
+#   docker compose -f docker-compose.prod.yml up --build -d   ->  http://localhost:3000
+services:
+  waktu-solat:
+    build: .
+    ports:
+      - "3000:3000"
+    restart: unless-stopped
