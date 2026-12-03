@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-export default function SettingsPanel({ remindMin, setRemindMin, soundOn, setSoundOn }) {
+export default function SettingsPanel({ remindMin, setRemindMin, soundOn, setSoundOn, theme, setTheme }) {
   const supported = "Notification" in window;
   const [perm, setPerm] = useState(supported ? Notification.permission : "denied");
 
@@ -11,6 +11,14 @@ export default function SettingsPanel({ remindMin, setRemindMin, soundOn, setSou
 
   return (
     <section className="card panel">
+      <label>
+        Tema
+        <select value={theme} onChange={(e) => setTheme(e.target.value)}>
+          <option value="system">Ikut peranti</option>
+          <option value="light">Cerah</option>
+          <option value="dark">Gelap</option>
+        </select>
+      </label>
       <label>
         Peringatan sebelum waktu
         <select value={remindMin} onChange={(e) => setRemindMin(+e.target.value)}>

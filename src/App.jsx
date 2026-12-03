@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useState } from "react";
 import NextPrayerCard from "./components/NextPrayerCard.jsx";
 import PrayerList from "./components/PrayerList.jsx";
 import ZoneSelector from "./components/ZoneSelector.jsx";
@@ -15,9 +15,14 @@ export default function App() {
   const [remindMin, setRemindMin] = useLocalStorage("ws.remind", 10);
   const [soundOn, setSoundOn] = useLocalStorage("ws.sound", false);
   const [asked, setAsked] = useLocalStorage("ws.zoneSet", false);
+  const [theme, setTheme] = useLocalStorage("ws.theme", "system");
   const [showSettings, setShowSettings] = useState(false);
   const [locMsg, setLocMsg] = useState("");
   const [toast, setToast] = useState("");
+
+  useLayoutEffect(() => {
+    document.documentElement.dataset.theme = theme;
+  }, [theme]);
 
   const now = useNow();
   const { days, loading, error, offline } = usePrayerData(zone);
@@ -61,7 +66,14 @@ export default function App() {
       <NextPrayerCard days={days} now={now} />
       <ZoneSelector zone={zone} onChange={setZone} onDetect={detect} message={locMsg} />
       {showSettings && (
-        <SettingsPanel remindMin={remindMin} setRemindMin={setRemindMin} soundOn={soundOn} setSoundOn={setSoundOn} />
+        <SettingsPanel
+          remindMin={remindMin}
+          setRemindMin={setRemindMin}
+          soundOn={soundOn}
+          setSoundOn={setSoundOn}
+          theme={theme}
+          setTheme={setTheme}
+        />
       )}
       <PrayerList days={days} now={now} />
 
