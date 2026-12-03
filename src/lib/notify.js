@@ -1,15 +1,23 @@
-export function beep() {
-  try {
-    const c = new (window.AudioContext || window.webkitAudioContext)();
-    [0, 0.35, 0.7].forEach((o) => {
-      const s = c.createOscillator(), g = c.createGain();
-      s.frequency.value = 660;
-      s.connect(g); g.connect(c.destination);
-      g.gain.setValueAtTime(0.2, c.currentTime + o);
-      g.gain.exponentialRampToValueAtTime(0.001, c.currentTime + o + 0.3);
-      s.start(c.currentTime + o); s.stop(c.currentTime + o + 0.3);
-    });
-  } catch { /* abaikan */ }
+let reminderAudio;
+
+export function getReminderAudio() {
+  if (!reminderAudio) {
+    reminderAudio = new Audio(`${import.meta.env.BASE_URL}reminder.mp3`);
+    reminderAudio.preload = "auto";
+  }
+  return reminderAudio;
+}
+
+export function playReminderSound() {
+  const audio = getReminderAudio();
+  audio.currentTime = 0;
+  return audio.play();
+}
+
+export function stopReminderSound() {
+  if (!reminderAudio) return;
+  reminderAudio.pause();
+  reminderAudio.currentTime = 0;
 }
 
 export function systemNotify(title, body) {

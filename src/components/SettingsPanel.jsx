@@ -1,12 +1,51 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { getReminderAudio, playReminderSound, stopReminderSound } from "../lib/notify.js";
 
 export default function SettingsPanel({ remindMin, setRemindMin, soundOn, setSoundOn, theme, setTheme }) {
   const supported = "Notification" in window;
   const [perm, setPerm] = useState(supported ? Notification.permission : "denied");
+  const [soundResult, setSoundResult] = useState(null);
+  const [soundPlaying, setSoundPlaying] = useState(false);
 
   async function enable() {
     if (!supported) return;
     setPerm(await Notification.requestPermission());
+  }
+
+  useEffect(() => {
+    const audio = getReminderAudio();
+    const handlePlay = () => setSoundPlaying(true);
+    const handleStop = () => setSoundPlaying(false);
+    const handleEnded = () => {
+      setSoundPlaying(false);
+      setSoundResult({ error: false, text: "Bunyi selesai." });
+    };
+    setSoundPlaying(!audio.paused);
+    audio.addEventListener("play", handlePlay);
+    audio.addEventListener("pause", handleStop);
+    audio.addEventListener("ended", handleEnded);
+    return () => {
+      audio.removeEventListener("play", handlePlay);
+      audio.removeEventListener("pause", handleStop);
+      audio.removeEventListener("ended", handleEnded);
+    };
+  }, []);
+
+  async function toggleTestSound() {
+    if (soundPlaying) {
+      stopReminderSound();
+      setSoundResult({ error: false, text: "Bunyi dihentikan." });
+      return;
+    }
+
+    setSoundResult(null);
+    try {
+      await playReminderSound();
+      setSoundResult({ error: false, text: "Bunyi sedang dimainkan. Tekan butang untuk menghentikan." });
+    } catch (error) {
+      const message = error instanceof Error ? error.message : String(error);
+      setSoundResult({ error: true, text: `Gagal memainkan bunyi: ${message}` });
+    }
   }
 
   return (
@@ -30,9 +69,18 @@ export default function SettingsPanel({ remindMin, setRemindMin, soundOn, setSou
         </select>
       </label>
       <label>
-        Bunyi pada masuk waktu
+        Bunyi peringatan dan masuk waktu
         <input type="checkbox" checked={soundOn} onChange={(e) => setSoundOn(e.target.checked)} />
       </label>
+      <button
+        className="icon-btn"
+        style={{ width: "100%", marginTop: 6 }}
+        onClick={toggleTestSound}
+        aria-pressed={soundPlaying}
+      >
+        {soundPlaying ? "⏹️ Hentikan bunyi" : "🔊 Uji bunyi peringatan"}
+      </button>
+      {soundResult && <div className={`msg${soundResult.error ? " err" : ""}`}>{soundResult.text}</div>}
       <button className="icon-btn" style={{ width: "100%", marginTop: 6 }} onClick={enable} disabled={!supported}>
         {!supported ? "Notifikasi tidak disokong" : perm === "granted" ? "🔔 Notifikasi aktif" : "🔔 Aktifkan notifikasi"}
       </button>
