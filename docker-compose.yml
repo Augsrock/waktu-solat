@@ -1,0 +1,14 @@
+# Jalankan: docker compose up   ->   buka http://localhost:5173
+# (Vite mengendalikan /api/solat sendiri semasa dev; Wrangler hanya diperlukan untuk deploy)
+services:
+  app:
+    image: node:26-slim
+    working_dir: /app
+    volumes:
+      - .:/app
+      - node_modules:/app/node_modules
+    ports:
+      - "5173:5173"
+    command: sh -c "npm install && npm run dev -- --host 0.0.0.0"
+volumes:
+  node_modules:
