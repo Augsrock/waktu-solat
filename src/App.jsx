@@ -56,9 +56,12 @@ export default function App() {
   return (
     <div className="wrap">
       <header>
-        <div>
-          <h1>🕌 Waktu Solat</h1>
-          <div className="sub">{dateLine} • {zone}</div>
+        <div className="brand">
+          <img className="logo" src="./logo.svg" alt="" />
+          <div>
+            <h1>Waktu Solat</h1>
+            <div className="sub">{dateLine} • {zone}</div>
+          </div>
         </div>
         <button className="icon-btn" onClick={() => setShowSettings((s) => !s)} aria-label="Tetapan">⚙️</button>
       </header>
@@ -85,6 +88,7 @@ export default function App() {
         </div>
       )}
       <div className="msg">Sumber data: JAKIM (e-solat.gov.my)</div>
+      <footer className="copyright">© {new Date().getFullYear()} Waktu Solat. Hak cipta terpelihara.</footer>
       <Toast text={toast} onClose={() => setToast("")} />
     </div>
   );

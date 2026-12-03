@@ -5,6 +5,8 @@
 body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
 .wrap{max-width:560px;margin:0 auto;padding:16px}
 header{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.logo{width:42px;height:42px;object-fit:contain;flex-shrink:0}
 h1{font-size:1.15rem}
 .sub{color:var(--muted);font-size:.85rem}
 button,select{font:inherit;color:inherit}
@@ -27,6 +29,7 @@ button,select{font:inherit;color:inherit}
 .panel label{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:10px 0}
 .panel select{padding:8px;border-radius:8px;border:1px solid var(--line);background:var(--card)}
 .msg{margin-top:12px;font-size:.85rem;color:var(--muted);text-align:center}
+.copyright{margin-top:16px;padding-bottom:env(safe-area-inset-bottom);font-size:.75rem;color:var(--muted);text-align:center}
 .err{color:#c0392b}
 .toast{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));max-width:536px;margin:0 auto;background:var(--accent2);color:#fff;padding:14px 16px;border-radius:14px;box-shadow:0 8px 24px rgba(0,0,0,.3);cursor:pointer}
 @media (min-width:600px){.hero .count{font-size:3rem}}
